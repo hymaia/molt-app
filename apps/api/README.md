@@ -5,6 +5,7 @@ Spring Boot backend for Molt, written in Kotlin. JDK 17 required; Maven is provi
 ## Run
 
 ```bash
+cp .env.example .env   # once, then fill in MOLT_PAYMENTS_API_KEY (ask your team lead)
 ./mvnw spring-boot:run
 ```
 
