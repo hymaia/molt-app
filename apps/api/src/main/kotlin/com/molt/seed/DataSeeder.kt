@@ -14,6 +14,7 @@ import com.molt.repository.ProposalRepository
 import com.molt.repository.TalentRepository
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.CommandLineRunner
 import org.springframework.stereotype.Component
 import org.springframework.transaction.annotation.Transactional
@@ -25,7 +26,7 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.max
 
 @Component
-class DataSeeder : CommandLineRunner {
+class DataSeeder(@Value("\${molt.demo-data:false}") private val demoData: Boolean) : CommandLineRunner {
 
     @Autowired
     private lateinit var talentRepository: TalentRepository
@@ -43,6 +44,10 @@ class DataSeeder : CommandLineRunner {
 
     @Transactional
     override fun run(vararg args: String) {
+        if (!demoData) {
+            log.info("Demo data is disabled")
+            return
+        }
         if (talentRepository.count() > 0) {
             log.info("Database already seeded, skipping")
             return
